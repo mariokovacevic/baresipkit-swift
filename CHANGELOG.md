@@ -6,6 +6,31 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.0-rc.3] - 2026-12-15
+
+### Added
+
+- `BaresipPushAdapter.updatePlatform(platform)` (Kotlin) changes the push platform sent as `pn-type`,
+  which was always `firebase`, for servers that expect another value, such as `google`.
+- The Android sample's local profile can set `pn-type`, wake the engine for silent pushes that name
+  no call, start its own push service, and, from `Examples/Android/src/local/`, change the
+  application ID, version and signing, add dependencies, resources and manifest entries.
+
+### Changed
+
+- Both sample apps answer incoming calls without the camera, also from CallKit,
+  LiveCommunicationKit and Telecom; the camera button turns it on during the call. Before, a call
+  whose offer had video, even one that only asked to receive it, was answered with the camera; on
+  iOS the camera could not start while the app was in the background, and the camera button showed
+  it as on although no video was sent.
+
+### Fixed
+
+- The video of an outgoing call is shown. The display was allocated before the call knew its
+  video, without the `bsk:<call>` device name, so the remote frames went to the preview sink and
+  never reached the call's video sink. The display is now bound again on every call event and
+  once the call is placed. Incoming calls were not affected.
+
 ## [1.0.0-rc.2] - 2026-12-14
 
 ### Added
@@ -550,6 +575,7 @@ and follows [Docs/STABILITY.md](Docs/STABILITY.md).
   `sip_verify_client`). A test server with a self-signed certificate goes in `caCertificatesPEM`.
   The sample apps lose their debug-only "verify server" switch.
 
-[Unreleased]: https://github.com/mariokovacevic/baresipkit/compare/v1.0.0-rc.2...main
+[Unreleased]: https://github.com/mariokovacevic/baresipkit/compare/v1.0.0-rc.3...main
+[1.0.0-rc.3]: https://github.com/mariokovacevic/baresipkit/compare/v1.0.0-rc.2...v1.0.0-rc.3
 [1.0.0-rc.2]: https://github.com/mariokovacevic/baresipkit/compare/v1.0.0-rc.1...v1.0.0-rc.2
 [1.0.0-rc.1]: https://github.com/mariokovacevic/baresipkit/commits/v1.0.0-rc.1

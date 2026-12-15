@@ -4,7 +4,7 @@ BaresipKit is a SIP kit for voice and video calls in mobile apps. It wraps the b
 agent and the libre SIP stack behind a small C ABI. This is its Swift package for iOS and macOS,
 with adapters for CallKit, LiveCommunicationKit, PushKit, the audio session and SwiftUI.
 
-This repository holds only the Swift package of release 1.0.0-rc.2. It contains no history of the
+This repository holds only the Swift package of release 1.0.0-rc.3. It contains no history of the
 SDK and no Android code. The SDK is developed in
 [mariokovacevic/baresipkit](https://github.com/mariokovacevic/baresipkit); open issues and pull
 requests there, not here.
@@ -21,7 +21,7 @@ or in `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/mariokovacevic/baresipkit-swift", from: "1.0.0-rc.2"),
+    .package(url: "https://github.com/mariokovacevic/baresipkit-swift", from: "1.0.0-rc.3"),
 ],
 targets: [
     .target(name: "MyApp", dependencies: [
@@ -31,7 +31,7 @@ targets: [
 ```
 
 The C core is a prebuilt XCFramework that SwiftPM downloads from the GitHub release
-`v1.0.0-rc.2` of the SDK repository and verifies against the checksum in `Package.swift`.
+`v1.0.0-rc.3` of the SDK repository and verifies against the checksum in `Package.swift`.
 
 Products: `BaresipKit`, `BaresipKitAudio`, `BaresipKitVideo`, `BaresipKitCallKit`,
 `BaresipKitLiveCommunication`, `BaresipKitPushKit` and `BaresipKitSwiftUI`. Requirements: iOS 16

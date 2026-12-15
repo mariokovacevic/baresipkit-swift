@@ -1,7 +1,7 @@
 // swift-tools-version: 6.0
 import PackageDescription
 
-let coreTarget: Target = .binaryTarget(name: "BaresipKitCore", url: "https://github.com/mariokovacevic/baresipkit/releases/download/v1.0.0-rc.2/BaresipKitCore.xcframework.zip", checksum: "ffba6a63a062f942d3144da8732ac572ba66269742a952306b22873bf44e797e")
+let coreTarget: Target = .binaryTarget(name: "BaresipKitCore", url: "https://github.com/mariokovacevic/baresipkit/releases/download/v1.0.0-rc.3/BaresipKitCore.xcframework.zip", checksum: "cafe6827dc7845ffb97cdb5b41c06cb4e83058e36a93579488dcc85ea057c461")
 
 let package = Package(
     name: "BaresipKit",
